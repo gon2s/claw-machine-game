@@ -1,0 +1,1549 @@
+.v2Title,
+.moonSteps {
+  color: #fff2c5;
+  background: linear-gradient(#60428f, #261c50);
+  border: 0.5cqw solid #ebc0ff;
+  border-radius: 5cqw;
+  box-shadow:
+    0 0.8cqw #110d32,
+    inset 0 0.5cqw #ffffff26;
+  font-size: 3.6cqw;
+  line-height: 1.1;
+  padding: 1.45cqw 3.2cqw;
+  text-shadow: 0 0.45cqw #201440;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2cqw;
+}
+.v2Title {
+  margin-bottom: 3.4cqw;
+}
+.moonSteps {
+  position: absolute;
+  top: 31%;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 2;
+}
+.moonSteps b {
+  color: #94ffec;
+  font-size: 4cqw;
+  font-variant-numeric: tabular-nums;
+}
+.moonSteps.wolfGoal {
+  gap: 2.6cqw;
+  padding: 0.65cqw 3.2cqw;
+  min-height: 7cqw;
+  background: linear-gradient(#392b63, #191531);
+}
+.wolfGoal span {
+  display: flex;
+  align-items: center;
+  gap: 1cqw;
+  font-size: 3.75cqw;
+}
+.wolfGoal .wolfReal {
+  color: #ffe275;
+}
+.wolfGoal svg {
+  width: 7.8cqw;
+  height: 7.5cqw;
+  display: block;
+}
+.wolfGoal span + span {
+  border-left: 0.35cqw solid #9883c4;
+  padding-left: 2cqw;
+}
+.bubble.moonPrize {
+  --flag: #8151bc;
+  --fold: #441d87;
+  --trim: #fff1ab;
+}
+.moonPrize > strong {
+  font-size: 6cqw;
+  color: #fff1a4;
+  margin: 2cqw 0;
+}
+.moonPrize > small {
+  font-size: 4.2cqw;
+  background: #132139eb;
+  border-radius: 5cqw;
+  padding: 1cqw 3cqw;
+}
+.pilot[data-campaign='3'] [data-zone='10'] {
+  --zone: #a5efff;
+}
+.pilot[data-campaign='3'] [data-zone='11'] {
+  --zone: #ff9fcf;
+}
+.pilot[data-campaign='3'] [data-zone='12'] {
+  --zone: #ffcb78;
+}
+.pilot[data-campaign='3'] [data-zone='13'] {
+  --zone: #cbafff;
+}
+.pilot[data-version='2'] .aimHint {
+  font-size: 3.4cqw;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pilot[data-still='false'] .moonSteps,
+  .pilot[data-still='false'] .moonPrize > strong {
+    animation: moonWake 0.44s ease-out both;
+  }
+}
+@keyframes moonWake {
+  from {
+    opacity: 0;
+    scale: 0.8;
+  }
+  64% {
+    opacity: 1;
+    scale: 1.06;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+/* Pick an encounter without changing the saved railway. */
+.pilot a.v2Title {
+  min-height: 10.5cqw;
+  font-size: 4.1cqw;
+  padding-inline: 5cqw;
+  text-decoration: none;
+}
+.v2Title svg,
+.practiceHead a svg,
+.tryJump button svg {
+  width: 3.2cqw;
+  height: 3.2cqw;
+}
+.pilot.practiceMenu {
+  background: radial-gradient(ellipse at 80% -20%, #32609b, #1c2858 56%, #111c3a);
+  color: #fff4d3;
+}
+.practicePanel {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: 17cqw 12cqw 1fr 26cqw;
+  gap: 3.3cqw;
+  padding: 4.5cqw 4.3cqw 5cqw;
+  background: repeating-linear-gradient(135deg, transparent 0 3cqw, #a2d4ff05 3cqw 5cqw);
+  font: 800 4cqw/1 var(--game-font);
+}
+.practiceHead,
+.practiceHead a,
+.tryJump button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1cqw;
+}
+.practiceHead {
+  gap: 2cqw;
+  text-align: left;
+}
+.practiceHead > svg {
+  width: 15cqw;
+  height: 15cqw;
+  transform: rotate(-12deg);
+}
+.practiceHead > div {
+  flex: 1;
+}
+.practiceHead h1 {
+  margin: 0;
+  font-size: 7.7cqw;
+  color: #ffde83;
+  text-shadow:
+    0 0.68cqw #69303c,
+    0 1cqw #10152e;
+}
+.practiceHead p {
+  margin: 1.4cqw 0 0;
+  color: #ddeaff;
+  font-size: 3.35cqw;
+}
+.practiceHead a {
+  color: #fff2cc;
+  border: 0.45cqw solid #8996c4;
+  padding: 0 3cqw;
+  min-height: 10cqw;
+  text-decoration: none;
+  border-radius: 4cqw;
+  background: #172447;
+}
+.practiceTabs,
+.tryJump > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25cqw;
+}
+.practiceTabs {
+  padding: 0.9cqw;
+  background: #101933;
+  border-radius: 3.8cqw;
+  box-shadow: 0 0.4cqw #59688d;
+}
+.practiceTabs button {
+  border-radius: 3cqw;
+  color: #c6dcff;
+  font-size: 3.95cqw;
+  line-height: 1;
+  padding-top: 0.45cqw;
+}
+.practiceTabs button[aria-pressed='true'] {
+  color: #462636;
+  background: linear-gradient(#ffeb94, #ffbe54);
+  box-shadow:
+    inset 0 0.65cqw #fff3b5,
+    0 0.65cqw #aa542c;
+}
+.tryModes {
+  display: flex;
+  align-items: center;
+  gap: 1.6cqw;
+}
+.tryModes button {
+  min-height: 9.5cqw;
+  border-radius: 3cqw;
+  padding: 0 3cqw;
+  background: #131e42;
+  border: 0.44cqw solid #566a9b;
+  color: #c7d6f6;
+  font-size: 3.75cqw;
+}
+.tryModes button[aria-pressed='true'] {
+  background: #78f2de;
+  color: #132d4a;
+  border-color: #b9fff3;
+  box-shadow: 0 0.65cqw #1d928d;
+}
+.tryModes b {
+  margin-left: auto;
+  color: #ffdf8f;
+  font-size: 3.7cqw;
+}
+.practicePanel:has(.tryModes) {
+  grid-template-rows: 17cqw 12cqw 10cqw minmax(0, 1fr) 26cqw;
+  gap: 2.6cqw;
+}
+.pilot .practiceCards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 33.5cqw;
+  align-content: start;
+  gap: 3.2cqw 2.8cqw;
+  padding: 0.65cqw 0.6cqw 2cqw;
+  scrollbar-width: thin;
+  scrollbar-color: #8dcbe2 #131e42;
+}
+.pilot .practiceCards[data-list='true'] {
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: 14cqw;
+  gap: 2cqw;
+}
+.pilot .practiceCards[data-list='true'] button {
+  grid-template-columns: 14cqw 1fr 1.28fr;
+  grid-template-rows: 1fr;
+  gap: 1.6cqw;
+  padding: 0 1.8cqw;
+  border-radius: 3cqw;
+}
+.practiceCards[data-list='true'] .tryNumber {
+  position: static;
+  width: 100%;
+  text-align: center;
+  padding-inline: 0;
+  font-size: 3.65cqw;
+}
+.practiceCards[data-list='true'] b {
+  font-size: 3.9cqw;
+  justify-self: start;
+}
+.practiceCards[data-list='true'] small {
+  width: 100%;
+  text-align: right;
+  font-size: 3.15cqw;
+}
+.pilot .practiceCards button {
+  --panel: #375b8a;
+  --shine: #50e7df;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) 6.2cqw auto;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  color: #fffbdd;
+  background: radial-gradient(ellipse at 50% 34%, var(--panel) 0 20%, #192647 85%);
+  position: relative;
+  border-radius: 4cqw;
+  border: 0.6cqw solid #6187b5;
+  box-shadow:
+    inset 0 0.7cqw #fff2,
+    0 1.15cqw #090f25;
+  padding: 1.8cqw 1cqw;
+}
+.pilot .practiceCards button:nth-child(3n + 2) {
+  --panel: #744995;
+  --shine: #e4b4ff;
+  border-color: #906bc4;
+}
+.pilot .practiceCards button:nth-child(3n) {
+  --panel: #98544a;
+  --shine: #ffd991;
+  border-color: #c6815a;
+}
+.tryPortrait {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+.tryPortrait::before {
+  content: '';
+  position: absolute;
+  bottom: 1cqw;
+  width: 18cqw;
+  height: 3.2cqw;
+  border-radius: 100%;
+  background: #060e2f80;
+  box-shadow: 0 0.45cqw var(--shine);
+}
+.tryPortrait :is(svg, canvas) {
+  height: 100%;
+  width: auto;
+  aspect-ratio: 1;
+  position: absolute;
+  filter: drop-shadow(0 0.7cqw 0.1cqw #10142e66);
+}
+.practiceCards .tryNumber {
+  position: absolute;
+  top: 1.6cqw;
+  left: 1.5cqw;
+  color: var(--shine);
+  background: #101933;
+  border-radius: 2cqw;
+  padding: 1cqw 1.65cqw 0.8cqw;
+  font-size: 3.2cqw;
+}
+.practiceCards b {
+  font-size: 4.8cqw;
+  text-shadow: 0 0.5cqw #0f1327;
+  line-height: 1;
+}
+.practiceCards small {
+  color: #dceafa;
+  font-size: 3.26cqw;
+  line-height: 1.1;
+  white-space: normal;
+  max-width: 100%;
+  word-break: keep-all;
+  text-wrap: balance;
+}
+.tryJump {
+  border-radius: 4cqw;
+  background: #08152ea8;
+  padding: 2.9cqw 3cqw;
+  box-shadow: inset 0 0.48cqw #748abb;
+}
+.tryJump h2 {
+  margin: 0 0 2.2cqw;
+  font-size: 4.15cqw;
+  color: #a0ede7;
+  text-align: center;
+}
+.tryJump > div {
+  grid-template-columns: 1.46fr 1fr 1fr;
+}
+.tryJump select,
+.tryJump button {
+  font: inherit;
+  text-align: center;
+  min-width: 0;
+  height: 12cqw;
+  border-radius: 2.8cqw;
+  background: #26395d;
+  border: 0.42cqw solid #53749e;
+  color: #fff6df;
+  padding: 0 1cqw;
+  touch-action: manipulation;
+}
+.tryJump button {
+  background: linear-gradient(#ff905e, #ec4a48);
+  border-color: #ffae73;
+  box-shadow: 0 0.8cqw #91353b;
+  color: white;
+  font-size: 4.65cqw;
+}
+
+.practiceTabs {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.55cqw;
+}
+.practiceTabs button {
+  font-size: 3.55cqw;
+  white-space: nowrap;
+  padding-inline: 0;
+}
+.pilot .practiceCards[data-list='false'][data-count='4'] {
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+.pilot .practiceCards button[data-try='dragon'] {
+  --panel: #7c367d;
+  --shine: #ffc3f9;
+  border-color: #ef99ed;
+}
+.bossGate {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #fff6de;
+  text-shadow: 0 0.45cqw #221535;
+  text-align: center;
+  font: 800 4cqw/1.15 var(--game-font);
+  border: 0.65cqw solid var(--glint, #92eaff);
+  background: linear-gradient(#283565f7, #100f31f7);
+  box-shadow:
+    0 1.3cqw #100f28,
+    0 0 0 0.5cqw #1b1636,
+    inset 0 0.8cqw #ffffff22;
+  pointer-events: none;
+  display: flex;
+  gap: 2cqw;
+  align-items: center;
+  justify-content: center;
+  top: 30.8%;
+  padding: 1.45cqw 2.5cqw;
+  border-radius: 4cqw;
+  white-space: nowrap;
+  font-size: 3.9cqw;
+  --glint: #88ffdc;
+}
+.bossGate b {
+  color: var(--glint);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pilot[data-still='false'] .bossGate {
+    animation: moonWake 0.22s ease-out both;
+  }
+}
+
+.cargoPanel {
+  position: absolute;
+  z-index: 4;
+  inset: auto 7cqw 4.5cqw;
+  border: 0.6cqw solid #96bffb;
+  background: linear-gradient(#284573, #141832);
+  color: #fff8d5;
+  padding: 2.8cqw 4cqw 3.4cqw;
+  border-radius: 4cqw;
+  font: 800 4.2cqw/1 var(--game-font);
+  display: grid;
+  gap: 2.3cqw;
+  text-align: center;
+  box-shadow: 0 1cqw #110f2c;
+}
+.cargoTrack {
+  position: relative;
+  margin: 0 1.5cqw;
+  height: 5.6cqw;
+  background: #121430;
+  border-radius: 2cqw;
+  box-shadow: 0 0 0 0.45cqw #6081af;
+}
+.cargoTrack span {
+  position: absolute;
+  inset: 0 0 0 81.17%;
+  background: #36e9b1;
+  border-radius: 1cqw;
+  color: #0d3141;
+  font-size: 3.6cqw;
+  display: grid;
+  place-items: center;
+}
+.cargoTrack i {
+  position: absolute;
+  left: var(--cargo, 0%);
+  top: -0.8cqw;
+  height: 7.2cqw;
+  transform: translateX(-50%);
+  width: 2cqw;
+  background: #ffdb78;
+  box-shadow: 0 0 0 0.5cqw #511f48;
+  border-radius: 1cqw;
+  z-index: 1;
+}
+.pilot .cargoPanel .launch {
+  height: 13cqw;
+  min-height: 0;
+  width: 60%;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2cqw;
+  font-size: 6cqw;
+  line-height: 1;
+}
+.cargoPanel .launch svg {
+  width: 9cqw;
+  height: 9cqw;
+}
+.pilot .cargoPanel[data-ready='true'] .launch {
+  background: linear-gradient(#a9ff9e, #48eeb3);
+  color: #152643;
+  border-color: #d2ffd2;
+  box-shadow: 0 1cqw #128970;
+}
+.cargoPanel[data-ready='true'] b {
+  color: #77ffce;
+}
+.pilot .railReset,
+.axisRead {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4cqw;
+  color: #e2edff;
+  font-size: 4.6cqw;
+}
+.pilot .railReset {
+  width: 35cqw;
+  height: 14cqw;
+  background: #313b69;
+  border: 0.55cqw solid #848fca;
+  box-shadow: 0 1cqw #141a37;
+  border-radius: 4cqw;
+}
+.railReset svg {
+  width: 5cqw;
+  height: 5cqw;
+}
+
+.pilot .practiceCards[data-count='3'] button:first-child,
+.pilot .practiceCards[data-count='5'] button:first-child {
+  grid-column: span 2;
+  --panel: #38645e;
+  --shine: #81ffdd;
+  border-color: var(--shine);
+}
+.bossGate[data-layers='2'] {
+  --glint: #ff94bd;
+}
+.bossGate[data-layers='1'] {
+  --glint: #deaaff;
+}
+.bossGate[data-layers] b {
+  color: #bcfaff;
+}
+.gemSockets,
+.moonPrize .sealProgress {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4cqw;
+}
+.gemSockets {
+  gap: 0.55cqw;
+  vertical-align: middle;
+}
+.gemSockets svg {
+  width: 5cqw;
+  height: 4.75cqw;
+  color: #9382af;
+  filter: drop-shadow(0 0.4cqw #100f2d);
+}
+.gemSockets svg[data-lit='true'] {
+  color: #6ffaff;
+}
+.moonPrize .gemSockets svg {
+  width: 6.2cqw;
+  height: 5.9cqw;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pilot[data-still='false'] .gemSockets [data-new='true'] {
+    animation: sealFill 0.64s ease-out both;
+  }
+}
+@keyframes sealFill {
+  from {
+    transform: scale(0.42) rotate(-32deg);
+    opacity: 0;
+  }
+  55% {
+    transform: scale(1.44);
+    filter: brightness(2);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.pilot[data-version='2'] .aimHint[data-strike='warn'] {
+  color: #fff4c3;
+  background: #81273a;
+  border-color: #ff9664;
+  text-shadow: 0 0.45cqw #481631;
+}
+.pilot[data-version='2'] .aimHint[data-strike='shift'] {
+  color: #ffed98;
+  background: #312655;
+  border-color: #ffd569;
+  text-shadow: 0 0.45cqw #171432;
+}
+.pilot .moonSteps.exhibitGuide {
+  pointer-events: auto;
+  min-height: 8.6cqw;
+  color: #fff6d6;
+  border-color: #86e7fa;
+  background: linear-gradient(#294e79, #172848);
+  gap: 1.6cqw;
+  padding: 1.1cqw 2.4cqw;
+}
+.exhibitGuide i {
+  display: grid;
+  place-items: center;
+  background: #ffdc68;
+  border: 0.35cqw solid #513255;
+  border-radius: 50%;
+  width: 5.3cqw;
+  height: 5.3cqw;
+  color: #281a41;
+  text-shadow: none;
+  line-height: 1;
+  font-style: normal;
+}
+.pilot .bubble[data-progress='true'] {
+  --flag: #157f83;
+  --fold: #105567;
+  --trim: #9ffff0;
+}
+.howToGrab {
+  display: grid;
+  justify-items: center;
+  gap: 1.8cqw;
+  padding: 1cqw 3cqw;
+  margin-bottom: 2cqw;
+}
+.howToGrab canvas {
+  width: 21cqw;
+  height: 21cqw;
+}
+.howToGrab strong {
+  font-size: 5cqw;
+  color: #ffdf78;
+}
+.pilot .howToGrab p {
+  font-size: 4.1cqw;
+  line-height: 1.32;
+  word-break: keep-all;
+  margin: 0;
+  text-wrap: balance;
+}
+.pilot .howToGrab p + p {
+  font-size: 3.75cqw;
+  color: #a5e5ff;
+}
+
+.pilot[data-campaign='3']:is([data-screen='game'], [data-screen='pause']) :is(canvas.world, canvas.game) {
+  transform: scale(1.045);
+  transform-origin: 50% 46%;
+}
+/* Result actions keep the same centre even after the last heart breaks or
+   a workshop / express shortcut appears. The joystick uses its own deck. */
+.pilot[data-campaign='3'][data-phase='result'] .cabinetDeck.resultDeck {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: 12.3cqw 15cqw;
+  gap: 2.6cqw;
+  justify-items: center;
+  height: 29.9cqw;
+  bottom: 4.8cqw;
+}
+.pilot[data-campaign='3'][data-phase='result'] .cabinetDeck.resultDeck > .launch.next {
+  grid-area: 2 / 1 / 3 / -1;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr;
+  width: 70cqw;
+  height: 100%;
+  padding: 0;
+  font-size: 5.7cqw;
+  line-height: 1;
+  text-align: center;
+}
+.pilot .resultDeck > .next > .actionLabel {
+  grid-area: 1 / 1;
+  padding-block-start: 0.12em;
+}
+.pilot[data-campaign='3'][data-phase='result'] .cabinetDeck.resultDeck > :is(.expressKey, .repairKey) {
+  grid-area: 1 / 1 / 2 / -1;
+  width: 34cqw;
+  height: 100%;
+  font-size: 4.25cqw;
+  border-radius: 3cqw;
+  gap: 1cqw;
+}
+.pilot .resultDeck :is(.repairKey, .expressKey) > span {
+  padding-block-start: 0.12em;
+}
+.pilot[data-campaign='3'][data-phase='result']
+  .cabinetDeck.resultDeck:has(.expressKey):has(.repairKey)
+  > .repairKey {
+  grid-column: 1;
+  justify-self: end;
+}
+.pilot[data-campaign='3'][data-phase='result']
+  .cabinetDeck.resultDeck:has(.expressKey):has(.repairKey)
+  > .expressKey {
+  grid-column: 2;
+  justify-self: start;
+}
+.pilot[data-campaign='3'] .cabinetDeck:has(.joystick) {
+  height: 15.55%;
+}
+.pilot[data-campaign='3'] .joystick :is(.pad, .grabStack) {
+  grid-template-rows: 11cqw 12.2cqw;
+  gap: 1.3cqw;
+}
+.pilot .panel .cardDetails small {
+  align-items: center;
+  line-height: 1.4;
+}
+.pilot .panel .cardDetails .skillGrade {
+  flex: none;
+  padding: 0 1.25cqw;
+  border-radius: 1.2cqw;
+  background: var(--rim);
+  color: #12142c;
+  text-shadow: none;
+}
+.pilot .panel .cardDetails .skillGrade,
+.pilot .powerCard .cardFlag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.pilot :is(.cardDetails .skillGrade, .powerCard .cardFlag) .gradeName {
+  display: block;
+  line-height: 1.4;
+  top: 0.068em;
+}
+.pilot :is(.cardDetails .skillGrade, .powerCard .cardFlag) .crestMark {
+  display: grid;
+  place-items: center;
+  line-height: 1;
+  align-self: center;
+}
+.pilot .armorBar {
+  position: absolute;
+  top: 24%;
+  left: 4%;
+  width: 92%;
+  height: 10.4cqw;
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  padding: 0 2.3cqw;
+  gap: 2cqw;
+  font-size: 3.65cqw;
+  line-height: 1;
+  white-space: nowrap;
+  color: #fff7dd;
+  border: 0.55cqw solid #ffa260;
+  border-radius: 4cqw;
+  background: linear-gradient(#472b4c, #201934);
+  box-shadow:
+    inset 0 0.55cqw #fff3,
+    0 0.65cqw #0d152c;
+}
+.pilot .armorBar[data-open='true'] {
+  border-color: #70ffdf;
+  background: linear-gradient(#16495c, #122441);
+}
+.armorBar > span {
+  display: grid;
+  gap: 0.55cqw;
+  font-size: 3.1cqw;
+}
+.armorCells {
+  display: flex;
+  gap: 0.65cqw;
+}
+.armorCells i {
+  flex: 1;
+  border-radius: 1cqw;
+  background: #0f132b;
+  overflow: hidden;
+}
+.armorCells em {
+  display: block;
+  height: 1.5cqw;
+  background: linear-gradient(#fff492, #ff8444);
+}
+.armorBar[data-open='true'] .armorCells em {
+  background: linear-gradient(#b4ffef, #25d6bd);
+}
+.armorBar strong {
+  color: #ffda86;
+}
+.armorBar > i {
+  width: 5.8cqw;
+  height: 5.8cqw;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  border-radius: 50%;
+  background: #fff1c5;
+  color: #1a2345;
+}
+.pilot .callBanner {
+  pointer-events: none;
+  position: absolute;
+  top: 24%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2cqw;
+  height: 10.6cqw;
+  padding: 0 4cqw 0 1cqw;
+  border: 0.55cqw solid #ffb756;
+  border-radius: 6cqw;
+  background: linear-gradient(#6d3343, #321b38);
+  box-shadow:
+    inset 0 0.45cqw #fff2,
+    0 0.7cqw #241632;
+  white-space: nowrap;
+  font-size: 3.9cqw;
+  color: #fff0bd;
+}
+.callBanner canvas {
+  width: 11cqw;
+  height: 11cqw;
+}
+.callBanner strong {
+  color: white;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pilot:not([data-still='true']) .callBanner {
+    animation: callIn 0.28s ease-out;
+  }
+}
+@keyframes callIn {
+  from {
+    transform: translate(-50%, -25%) scale(0.86);
+    opacity: 0;
+  }
+  68% {
+    transform: translate(-50%, 1%) scale(1.04);
+  }
+}
+.pilot .alertEdges {
+  position: absolute;
+  inset: 17% 0 16%;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 10cqw #ff172b94,
+    inset 0 0 3cqw #ff26399e;
+  mask-image: linear-gradient(transparent, #000 15%, #000 85%, transparent);
+}
+.alertEdges:before,
+.alertEdges:after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1.8cqw;
+  left: 0;
+  background: repeating-linear-gradient(-40deg, #ffca56 0 1.6cqw, #92102b 1.6cqw 3.2cqw);
+}
+.alertEdges:after {
+  left: auto;
+  right: 0;
+}
+.pilot .callBanner {
+  background: linear-gradient(#b11839, #690726);
+  border-color: #ff5b4f;
+}
+.callBanner b,
+.pilot .targetTag[data-hostile='true'] small {
+  color: #54101e;
+  background: #ffce54;
+  padding: 0.75cqw 1.4cqw;
+  border-radius: 1.1cqw;
+  line-height: 1;
+}
+.pilot .targetTag[data-hostile='true'] {
+  --base: #751229;
+  --trim: #ff504b;
+}
+.pilot .targetTag[data-hostile='true'] small {
+  display: grid;
+  place-items: center;
+  width: 5.4cqw;
+  height: 5.4cqw;
+  font-size: 4.6cqw;
+  padding: 0;
+  border-radius: 50%;
+}
+.bubble.enemyRemoved {
+  --flag: #bc1e38;
+  --fold: #600e29;
+  --trim: #ffb858;
+}
+.enemyRemoved .prizeRibbon {
+  font-size: 6.5cqw;
+}
+.enemyRemoved .enemySeal {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 29cqw;
+  height: 29cqw;
+  margin-bottom: 5cqw;
+  background: #390f26;
+  border: 1.7cqw solid #fc363d;
+  box-shadow:
+    0 0 0 1cqw #2d0d20,
+    0 0 5cqw #ef2035;
+  border-radius: 50%;
+}
+.enemySeal canvas {
+  width: 95%;
+  height: 95%;
+  filter: grayscale(0.65);
+}
+.enemySeal:after {
+  position: absolute;
+  content: '';
+  height: 2cqw;
+  width: 100%;
+  background: #fc363d;
+  transform: rotate(-42deg);
+  box-shadow: 0 0.55cqw #6b0c23;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pilot:not([data-still='true']) .alertEdges {
+    animation: warningEdges 0.45s ease-in-out 2;
+  }
+  .pilot:not([data-still='true']) .enemySeal:after {
+    animation: crossOut 0.28s ease-out both;
+  }
+}
+@keyframes warningEdges {
+  50% {
+    opacity: 0.42;
+  }
+}
+@keyframes crossOut {
+  from {
+    transform: rotate(-42deg) scaleX(0);
+  }
+}
+.pilot[data-campaign='3'] .railStops button {
+  font-size: 3.58cqw;
+  white-space: nowrap;
+  flex-direction: column;
+  gap: 0.6cqw;
+}
+.pilot[data-campaign='3'] .railStops svg {
+  width: 7.5cqw;
+  height: 7.5cqw;
+}
+.pilot .concourse nav [data-rewards='true']:after {
+  content: '!';
+  position: absolute;
+  display: grid;
+  place-items: center;
+  top: 0;
+  right: 0;
+  width: 4.9cqw;
+  height: 4.9cqw;
+  color: white;
+  background: #ec3440;
+  border: 0.4cqw solid #ffe07b;
+  border-radius: 50%;
+  font-size: 3.8cqw;
+}
+.rescueRecord > strong {
+  display: block;
+  font-size: 7cqw;
+  color: #922d35;
+  line-height: 1.16;
+}
+.pilot .rescueRecord progress {
+  width: 96%;
+  margin: 1.5cqw auto 0;
+}
+.recordPrize {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 3cqw;
+  padding: 2.1cqw 1cqw;
+  border-radius: 3cqw;
+  background: #342745;
+  color: #ffedb6;
+  font-size: 4cqw;
+}
+.recordMedals {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2cqw;
+  margin: 4cqw auto 2cqw;
+}
+.recordMedals > div {
+  display: grid;
+  place-items: center;
+  gap: 0.6cqw;
+  padding: 2cqw 0.8cqw;
+  border-radius: 2.2cqw;
+  background: #e9bb74;
+  border: 0.55cqw solid #b77e4d;
+  font-size: 4.1cqw;
+}
+.recordMedals svg {
+  width: 10cqw;
+  height: 10cqw;
+}
+.recordMedals [data-earned='false'] svg {
+  filter: grayscale(1);
+  opacity: 0.65;
+}
+.recordMedals [data-earned='true'] {
+  background: linear-gradient(#fffdc8, #ffc268);
+  border-color: #e0752c;
+  box-shadow: inset 0 0 0 0.55cqw #fffaba;
+}
+.pilot .railPass .rescueRecord article button:disabled {
+  background: #704757;
+  box-shadow: 0 1cqw #492c41;
+  border-color: #51263e;
+  color: #ffeac1;
+  opacity: 1;
+}
+
+/* The same punched ticket opens the journal in every room. */
+.pilot .hub .roomScroll button.storyLink {
+  display: grid;
+  grid-template-columns: 11cqw minmax(0, 1fr) 5cqw;
+  gap: 2cqw;
+  align-items: center;
+  width: 100%;
+  height: auto;
+  min-height: 16cqw;
+  padding: 2.6cqw 3cqw;
+  border: 0.5cqw solid #70bfc8;
+  border-radius: 3.4cqw;
+  text-align: left;
+  background: linear-gradient(110deg, #16485b, #152744);
+  color: #fff7dc;
+  box-shadow:
+    inset 0 0.7cqw #ffffff1c,
+    0 0.7cqw #10162f;
+  text-shadow: none;
+  white-space: normal;
+}
+.pilot .hub .benchBody button.storyLink {
+  width: 92%;
+  margin: 0 auto 5cqw;
+  flex: none;
+}
+.pilot .hub button.storyLink > canvas,
+.pilot .storyBook .bookSender canvas {
+  width: 11cqw;
+  height: 11cqw;
+}
+.pilot .hub button.storyLink > svg {
+  width: 5cqw;
+  height: 5cqw;
+}
+.pilot .hub button.storyLink > span:not(.zeroTicket) {
+  display: grid;
+  gap: 1cqw;
+  line-height: 1.25;
+  word-break: keep-all;
+}
+.pilot .hub button.storyLink b {
+  font-size: 3.65cqw;
+  color: #ffde87;
+}
+.pilot .hub button.storyLink span span {
+  font-size: 3.55cqw;
+  color: #efffff;
+  line-height: 1.3;
+}
+.pilot .hub .zeroTicket {
+  display: grid;
+  width: 11cqw;
+  place-items: center;
+  transform: rotate(-9deg);
+}
+.pilot .hub .zeroTicket svg {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0.6cqw #0a142b55);
+}
+.zeroTicket[data-missing='true'] {
+  filter: grayscale(0.9);
+}
+.pilot .hub .letterSheet.storyBook {
+  inset: 0;
+  z-index: 90;
+  padding: 0 5cqw 6cqw;
+  color: #fff9de;
+  background: radial-gradient(ellipse at top, #284d6a, #152846 55%, #0b1b32);
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  text-align: left;
+  display: block;
+}
+.pilot .storyBook :is(.bookTop, .bookZone, .bookPages, .bookSender, .bookTail) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.3cqw;
+}
+.pilot .storyBook .bookTop {
+  height: 16cqw;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #142a45;
+  margin: 0 -5cqw;
+  padding: 0 5cqw;
+  box-shadow: 0 1cqw #0b192e;
+  font-size: 5cqw;
+}
+.pilot .hub .storyBook button {
+  font: inherit;
+  font-size: 4cqw;
+  color: #f4ffff;
+  background: linear-gradient(#3d6788, #294461);
+  display: grid;
+  place-items: center;
+  min-height: 11cqw;
+  padding: 0;
+  width: 11cqw;
+  border-radius: 3cqw;
+  border: 0.48cqw solid #91bfcb;
+  box-shadow:
+    0 0.75cqw #06152a,
+    inset 0 0.55cqw #ffffff30;
+  line-height: 1;
+}
+.pilot .storyBook button svg {
+  width: 6cqw;
+  height: 6cqw;
+}
+.pilot .hub .storyBook button[aria-pressed='true'],
+.pilot .hub .storyBook .bookTail button {
+  background: linear-gradient(#ffe999, #ffb449);
+  color: #4b2b26;
+  border-color: #fff0a9;
+  text-shadow: none;
+}
+.pilot .hub .storyBook button:disabled {
+  opacity: 0.54;
+  background: #08172b;
+  border-color: #476482;
+  box-shadow: none;
+}
+.pilot .storyBook .bookZone {
+  margin: 5cqw 0 4cqw;
+  text-align: center;
+}
+.bookZone div {
+  display: grid;
+  gap: 0.6cqw;
+}
+.bookZone b {
+  font-size: 3.6cqw;
+  color: #94ede1;
+}
+.bookZone span {
+  font-size: 5.15cqw;
+}
+.pilot .hub .storyBook .bookPages {
+  display: grid;
+  grid-template-columns: 1.45fr repeat(6, minmax(0, 1fr));
+}
+.pilot .hub .storyBook .bookPages button {
+  width: 100%;
+  min-width: 0;
+  white-space: nowrap;
+}
+/* The journal can open inside a station, train, or workshop. Its article
+   must keep a paper background and vertical flow in every host. */
+.pilot .hub .storyBook .bookPage {
+  display: block;
+  text-align: left;
+  text-shadow: none;
+  margin: 5cqw 0 3.6cqw;
+  background: linear-gradient(120deg, #fff9de, #ffe7b9);
+  color: #352940;
+  border-radius: 4cqw;
+  border: 0.75cqw solid #ce9157;
+  box-shadow:
+    0 1cqw #855039,
+    inset 0 0 0 0.8cqw #fff4ce;
+  padding: 4.6cqw;
+  font-size: 4cqw;
+  line-height: 1.49;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.pilot .storyBook .bookSender {
+  justify-content: flex-start;
+  gap: 3cqw;
+  margin-bottom: 3cqw;
+  border-bottom: 0.53cqw dashed #b78357;
+  padding-bottom: 3cqw;
+}
+.pilot .storyBook .bookSender > div {
+  display: grid;
+  min-width: 0;
+}
+.pilot .storyBook .bookSender > :first-child {
+  flex: none;
+}
+.bookSender span {
+  font-size: 3.65cqw;
+  color: #87462c;
+}
+.bookSender strong {
+  font-size: 5cqw;
+}
+.pilot .hub .bookPage p {
+  font-size: 4.15cqw;
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: #352940;
+  text-align: left;
+  margin: 0 0 2.7cqw;
+}
+.pilot .hub .bookPage p:last-child {
+  margin: 0;
+}
+.bookPage blockquote,
+.sealedNote {
+  margin: 2cqw 0 0;
+  padding: 2.5cqw;
+  border-radius: 2.4cqw;
+  color: #ffe39b;
+  background: #173951;
+  text-align: center;
+}
+.sealedNote {
+  font-size: 3.7cqw;
+}
+.glassScene {
+  margin-top: 4cqw;
+  padding-top: 3cqw;
+  border-top: 0.53cqw dashed #b78357;
+}
+.glassScene b,
+.bookPage > b {
+  display: block;
+  color: #89461c;
+  margin-bottom: 1cqw;
+}
+.pilot .hub .storyBook .bookTail button {
+  width: auto;
+  padding: 0 5cqw;
+}
+.bookTail {
+  font-size: 3.8cqw;
+  color: #bdeee9;
+}
+.pilot .stageVictory .memoryLine {
+  font-size: 3.9cqw;
+  line-height: 1.35;
+  padding: 1.1cqw 3cqw;
+  margin-top: 1cqw;
+  color: #ffe896;
+  background: #102e4c;
+  border-radius: 3cqw;
+}
+.platformZero {
+  display: grid;
+  gap: 1.2cqw;
+  background: #142846;
+  border: 0.5cqw solid #83e7ea;
+  padding: 2.5cqw 4cqw;
+  border-radius: 3cqw;
+  color: white;
+  font-size: 4cqw;
+}
+.platformZero b {
+  color: #8ff2dc;
+}
+.platformZero strong {
+  color: #ffe996;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pilot:not([data-still='true']) :is(.bookPage, .memoryLine, .platformZero) {
+    animation: storyOpen 0.24s ease-out both;
+  }
+}
+@keyframes storyOpen {
+  from {
+    opacity: 0;
+    transform: translateY(2cqw);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.pilot .storySeat {
+  display: block;
+  width: 11cqw;
+  height: 11cqw;
+  position: relative;
+}
+.pilot .storySeat svg {
+  width: 100%;
+  height: 100%;
+}
+.pilot .storySeat canvas {
+  position: absolute;
+  inset: -1cqw 0 auto;
+  width: 11cqw;
+  height: 11cqw;
+}
+.pilot .storySeat[data-empty='true'] {
+  filter: saturate(0.68);
+}
+.pilot .letterDrop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.8cqw;
+  color: #ffe48b;
+  font-size: 3.8cqw;
+}
+.letterDrop .zeroTicket svg {
+  display: block;
+  width: 9cqw;
+  height: 7cqw;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pilot:not([data-still='true']) .letterDrop .zeroTicket {
+    animation: ticketOut 0.55s cubic-bezier(0.16, 0.87, 0.29, 1.2) both;
+  }
+}
+@keyframes ticketOut {
+  from {
+    transform: translateY(-4cqw) rotate(16deg);
+    opacity: 0;
+  }
+  to {
+    transform: rotate(-10deg);
+  }
+}
+
+/* One sheet of cabinet miniatures, twelve columns by seven rows. */
+.route .mapScene.scenicStop {
+  width: 37%;
+  height: 27.2cqw;
+  display: grid;
+  place-items: end center;
+  grid-template-columns: minmax(0, 1fr);
+}
+.route .scenicStop .islandModel {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  aspect-ratio: 3/2;
+  background-image: url('data:image/webp;base64,__MAP_ISLANDS__');
+  background-size: 1200% 700%;
+  background-repeat: no-repeat;
+  background-position: var(--island-x) var(--island-y);
+  filter: drop-shadow(0 1.2cqw 0.6cqw #071531a6);
+  transform-origin: 50% 80%;
+}
+.route .scenicStop[data-state='ahead'] .islandModel {
+  filter: brightness(0.84) saturate(0.85) drop-shadow(0 1cqw 0.6cqw #081629a8);
+}
+.route .scenicStop[data-state='current'] .islandModel {
+  filter: drop-shadow(0 0 1cqw #ffd678ad) drop-shadow(0 1.2cqw 0.6cqw #091525);
+}
+.route .scenicStop .seriesMarker {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  place-items: end center;
+}
+.route .scenicStop .seriesMarker :is(canvas, .hiddenKing) {
+  position: absolute;
+  width: 10.8cqw;
+  height: 10.8cqw;
+  bottom: 5.8cqw;
+  right: 0;
+  border: 0.53cqw solid #fff2b2;
+  font-size: 6.4cqw;
+  box-shadow:
+    0 0.7cqw #141c39,
+    0 0 0 0.6cqw #141c39;
+}
+.route .scenicStop[data-side='right'] .seriesMarker :is(canvas, .hiddenKing) {
+  left: 0;
+  right: auto;
+}
+.route .scenicStop .seriesMarker b,
+.route .scenicName {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font: 400 3.35cqw/1 var(--game-font);
+  letter-spacing: 0;
+  padding: 0;
+  margin: 0;
+  white-space: nowrap;
+  position: relative;
+  box-sizing: border-box;
+  text-shadow: none;
+  color: #fff7db;
+  height: 6.8cqw;
+  width: 34cqw;
+  border: 0.46cqw solid var(--series);
+  border-radius: 2.1cqw;
+  background: linear-gradient(#283e62, #13223c);
+  box-shadow: 0 0.7cqw #07182d;
+}
+.route .scenicName {
+  width: auto;
+  max-width: 100%;
+  height: 6cqw;
+  padding-inline: 2.5cqw;
+  font-size: 3.25cqw;
+  color: #e4f5ff;
+  border-color: #7192ae;
+}
+.route .scenicStop[data-state='done'] :is(.seriesMarker b, .scenicName) {
+  border-color: #77e0bf;
+}
+.route .scenicStop[data-state='current'] :is(.seriesMarker b, .scenicName) {
+  border-color: #ffdc79;
+  color: #ffe498;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pilot:not([data-still='true']) .scenicStop[data-state='current'] .islandModel {
+    animation: islandSway 3s ease-in-out infinite;
+  }
+}
+@keyframes islandSway {
+  50% {
+    transform: translateY(-0.85cqw);
+  }
+}
+
+.routeView .routeWorld {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+}
+.routeView[data-world='three'] .railPort {
+  background: transparent;
+}
+.routeView[data-world='three'] :is(.land, .islandModel) {
+  display: none;
+}
+.route .scenicStop .seriesMarker :is(canvas, .hiddenKing),
+.route .scenicStop[data-side='right'] .seriesMarker :is(canvas, .hiddenKing) {
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  bottom: 7.05cqw;
+  width: 8.5cqw;
+  height: 8.5cqw;
+  font-size: 5.35cqw;
+  text-shadow: none;
+}
+.route .scenicStop .seriesMarker b,
+.route .scenicName {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  margin: 0;
+  width: 34cqw;
+  max-width: 100%;
+  padding: 0;
+  height: 6.8cqw;
+  box-shadow:
+    0 0 0 0.44cqw #0b1932,
+    0 0.55cqw 0.8cqw #09152b80;
+}
+.route .scenicName {
+  width: max-content;
+  min-width: 22cqw;
+  padding-inline: 1.7cqw;
+}
+.route .scenicStop .seriesMarker {
+  position: absolute;
+  inset: 0;
+}
+.route .mapStop,
+.route .mapStop small:has(> .mapInk),
+.route .mapDock :is(.mapLetter, .mapPlay),
+.route .zoneStatus {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  text-align: center;
+}
+.route .mapStop small:has(> .mapInk) {
+  height: 5.9cqw;
+  padding: 0;
+}
+.route .zoneStatus {
+  padding: 0 1.7cqw;
+  height: 7.2cqw;
+}
+.route .mapDock :is(.mapLetter, .mapPlay) {
+  padding-block: 0;
+}
+.pilot .route .mapInk,
+.pilot .route .mapInk > svg {
+  display: block;
+  position: static;
+  flex: none;
+  max-width: 100%;
+  height: 1em;
+  margin: 0;
+  padding: 0;
+  border: none;
+  transform: none;
+  filter: none;
+  pointer-events: none;
+  overflow: visible;
+  font: inherit;
+  letter-spacing: 0;
+  text-shadow: none;
+  background: none;
+  color: inherit;
+}
+.pilot .route .mapInk > svg {
+  width: 100%;
+}
+.pilot .route .mapInk text {
+  font-family: JuaGame;
+  letter-spacing: 0;
+  text-shadow: none;
+  font-weight: 400;
+}
