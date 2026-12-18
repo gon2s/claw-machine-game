@@ -1572,12 +1572,7 @@ function App({ demo, leave }: { demo?: Practice; leave?: () => void }) {
               text = r.cover !== undefined ? '고양이 위의 인형을 옮겨요' : '고양이가 달아나기 전에 잡아!'
             else if (r.event?.gift)
               text = gifts[r.event.gift.id][0] + ' · ' + gifts[r.event.gift.id][1] + ' · 하트 1개'
-            else if (r.event?.wheel)
-              text = v3
-                ? r.bossIndex !== undefined
-                  ? '왕관 인형만 구출해!'
-                  : '민트색 표시가 있는 목표만 구출해!'
-                : '회전판 · 집게 아래로 오면 뽑기'
+            else if (r.event?.wheel) text = '회전판 · 집게 아래로 오면 뽑기'
             else if (firstAim && p.contract === 3 && p.equipment === 0 && p.levels[0])
               text = '자석 작동 · 조준 여유 +' + p.levels[0] * 4 + 'mm'
             else if (atStart && s.ticks < 255 && (r.kit?.wide || r.kit?.magneticCard || r.kit?.pad))

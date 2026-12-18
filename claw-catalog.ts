@@ -45,12 +45,12 @@ const presets: Practice[] = [
   cabinet('large', 3, 3, '와이드 기계', '넓은 판에서 목표 찾기'),
   { id: 'box', stage: 4, round: 2, title: '상자 뽑기', hint: '같은 종류의 상자 구출', tile: 11 },
   cabinet('slick', 2, 4, '미끄러운 왕관', '몸통 안쪽을 깊게 잡기'),
-  cabinet('tiny', 5, 4, '작은 왕관', '회전판 위 정밀 조준'),
+  cabinet('tiny', 5, 4, '작은 왕관', v3 ? '병아리 왕관 구출' : '회전판 위 정밀 조준'),
   cabinet('heavy', 7, 4, '무거운 왕관', '하중을 보고 조준'),
   cabinet('mixed', 11, 1, '혼합 기계', '인형과 상자 속 목표'),
   cabinet('balance', 17, 4, '무게중심', '움직이는 왕관의 중심'),
   cabinet('turn', 25, 4, '방향 전환', '왕관이 돌아올 때 조준'),
-  cabinet('wheelbox', 11, 2, '와이드 회전판', '인형과 상자가 회전'),
+  ...(!v3 ? [cabinet('wheelbox', 11, 2, '와이드 회전판', '인형과 상자가 회전')] : []),
   cabinet('firstStrike', 11, 4, '첫 보스 공격', '공격을 피해 상자 구출'),
   cabinet('erratic', 12, 4, '강철 티라노', '발 구르기 뒤에 조준'),
   cabinet('boxbelt', 16, 2, '상자 컨베이어', '움직이는 상자 뽑기'),
@@ -61,7 +61,7 @@ const presets: Practice[] = [
   cabinet('puff', 42, 4, '운석 두꺼비', '커진 몸으로 인형 밀기'),
   cabinet('haunt', 55, 4, '악몽 인형', '앞뒤로 기울어지는 기계'),
   cabinet('sweep', 64, 4, '월식 구미호', '꼬리로 인형 밀어내기'),
-  cabinet('cartons', 41, 3, '상자 회전판', '회전하는 목표 상자'),
+  ...(!v3 ? [cabinet('cartons', 41, 3, '상자 회전판', '회전하는 목표 상자')] : []),
   cabinet('boxrail', 44, 2, '상자 레일', '빠른 집게로 상자 조준'),
   cabinet('fastRail', 38, 2, '고속 자동 레일', '빠른 집게로 점보 인형'),
   cabinet('sun', 48, 4, '태양 배송', '왕관을 잡고 직접 배송'),
@@ -100,17 +100,23 @@ const presets: Practice[] = [
     face: royalToy(34),
   },
   { id: 'orbit', stage: 40, round: 2, title: '달 기지', hint: '저중력 · 반대 회전', face: royalToy(40) },
-  {
-    id: 'double',
-    stage: 55,
-    round: 3,
-    title: '이중 회전',
-    hint: '기계와 반대로 도는 판',
-    face: royalToy(55),
-  },
+  ...(v3
+    ? [cabinet('round-71-2', 71, 2, '달빛 회전 기계', '기계가 도는 동안 화면 기준으로 이동')]
+    : [
+        {
+          id: 'double',
+          stage: 55,
+          round: 3,
+          title: '이중 회전',
+          hint: '기계와 반대로 도는 판',
+          face: royalToy(55),
+        },
+      ]),
   { id: 'gold', stage: 2, round: 1, title: '황금 곰', hint: '특수 인형 · 코인 +60', face: 1 },
   { id: 'bolt', stage: 4, round: 1, title: '번개 병아리', hint: '다음 뽑기 하중 +80g', face: 0 },
-  { id: 'wheel', stage: 5, round: 1, title: '태엽 회전판', hint: '얼음 펭귄으로 정지', face: 4 },
+  ...(!v3
+    ? [{ id: 'wheel', stage: 5, round: 1, title: '태엽 회전판', hint: '얼음 펭귄으로 정지', face: 4 }]
+    : []),
   {
     id: 'ice',
     stage: 5,
@@ -261,7 +267,7 @@ if (v3) {
     cabinet('round-57-2', 57, 2, '수정 배송', '빠르게 왕복하는 집게로 배송'),
     cabinet('round-79-2', 79, 2, '시간 상자', '색이 같은 상자의 번호 기억'),
     cabinet('round-69-2', 69, 2, '거울 역회전', '떠오르는 인형 조준'),
-    cabinet('round-83-2', 83, 2, '히드라 이중 회전', '회전판과 기계가 반대로 회전'),
+    cabinet('round-83-2', 83, 2, '히드라 회전 기계', '기계가 도는 동안 화면 기준으로 이동'),
     ...callStages.map(([stage, round]) =>
       cabinet(
         'support-' + stage,

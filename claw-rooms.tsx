@@ -217,10 +217,10 @@ export function Workshop(props: RoomProps & { sound: () => void }) {
     const dismiss = (e: Event) => {
       if (!help.current?.contains(e.target as Node)) read(false)
     }
-    document.addEventListener('pointerdown', dismiss, true)
+    document.addEventListener('click', dismiss, true)
     document.addEventListener('focusin', dismiss, true)
     return () => {
-      document.removeEventListener('pointerdown', dismiss, true)
+      document.removeEventListener('click', dismiss, true)
       document.removeEventListener('focusin', dismiss, true)
     }
   }, [manual])
@@ -267,7 +267,7 @@ export function Workshop(props: RoomProps & { sound: () => void }) {
   const preview = !motor && !finish && !installed
   return (
     <div className="workshop">
-      <div className="roomScroll benchBody" onScroll={manual ? () => read(false) : undefined}>
+      <div className="roomScroll benchBody">
         <div className="toolBay">
           <div className="benchRing" />
           <Stage

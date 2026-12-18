@@ -1,4 +1,4 @@
-import { v3, extension, finale, floorAt, cloneAt } from './claw-v3.ts'
+import { v3, extension, finale, cloneAt } from './claw-v3.ts'
 // Kept out of the original save namespace. The flag belongs to the standalone
 // build, not to a query parameter that could reinterpret an old campaign.
 import { exhibitAt, setupExhibit, type ExhibitState } from './claw-exhibits.ts'
@@ -82,10 +82,18 @@ export const stops = [
 ]
 export const sourceStop = (no: number) => (v2 ? (stops[no - 1] ?? no) : no)
 export const routeGates = v2 ? [0, 2, 6, 12, 24, 36, 48, finale] : [0, 2, 8, 20, 38, 56, 74, 99]
-export const trials = ['wheel', 'wolf', 'cat', 'ultra'] as const
+export const trials: readonly string[] = v3 ? ['wolf', 'cat', 'ultra'] : ['wheel', 'wolf', 'cat', 'ultra']
 export function trialStart(p: Journey, route: string) {
   const step =
-    route === 'cat' ? 11 : route === 'wheel' ? 16 : route === 'wolf' ? 23 : route === 'ultra' ? 44 : 0
+    route === 'cat'
+      ? 11
+      : !v3 && route === 'wheel'
+        ? 16
+        : route === 'wolf'
+          ? 23
+          : route === 'ultra'
+            ? 44
+            : 0
   if (!step) return
   Object.assign(p, {
     road: step,
@@ -197,14 +205,14 @@ export const diversion = (s: State) =>
   s.outcome === 'escape' &&
   (liftedSupport(s) || crystalGrab(s) || isGift(s) || phaseWin(s) || pairStart(s))
 export const rotating = (stage: number, done: number) =>
-  v3 ? floorAt(stage, done) === 'wheel' : (stage % 6 === 5 && done !== 0) || stage === 5
+  !v3 && ((stage % 6 === 5 && done !== 0) || stage === 5)
 export function encounterName(stage: number) {
   if (stage === finale) return '마지막 관문 · 이중 봉인'
   const trial = bossTrial(stage)
   if (trial) return trial[1]
   if (stage === 6) return '그림자 늑대 · 분신의 밤'
   if (stage === 3) return '줄무늬 고양이 · 숨바꼭질'
-  if (stage === 5) return '태엽 회전판'
+  if (!v3 && stage === 5) return '태엽 회전판'
   if (stage % 6 === 0) return '구역 보스'
   if (stage % 6 === 3) return '중간 보스'
   return ''
@@ -274,17 +282,12 @@ export function setupEvent(p: Journey, r: Rig, stage: number) {
     r.prior = []
     r.trait = undefined
   } else if (!boss) setupSpecial(p, r)
-  if (v3 && (wheel || e.special || r.belt || (boss && stage >= 11))) {
+  if (v3 && (e.special || r.belt || (boss && stage >= 11))) {
     r.patrol = r.sweep = false
     r.prior = []
     r.barrier = 0
   }
   if (wheel) {
-    // Only the marked slot can win a wheel round. A gift can still freeze it.
-    if (v3) {
-      if (!boss) r.order = 'exact'
-      r.sidePicks = 0
-    }
     // Eight prizes ride the rim. The hub and right shelf hold decoys.
     const track = [mark, ...Array.from({ length: 14 }, (_, i) => i).filter((i) => i !== mark)]
     e.ring = track.slice(0, 8)
@@ -301,14 +304,6 @@ export function setupEvent(p: Journey, r: Rig, stage: number) {
                 ? -304 + (j - 9) * 102
                 : -275 + (j - 12) * 112
         slots[index] = { x, z, y: mound(x, z), a: Math.sin(a) * 0.45 }
-      })
-    }
-    // Once physics has moved the pile, the landing determines which objects
-    // ride the disk. Never clamp an off-disk prize back onto its old orbit.
-    if (v3 && (r.resumed || p.heartsSpent)) {
-      e.ring = track.filter((j) => {
-        const pos = slots[j]
-        return Math.hypot(pos.x - 312, pos.z + 143) <= 180
       })
     }
     if (r.brake) r.speed *= 0.65
@@ -399,7 +394,7 @@ export function setupEvent(p: Journey, r: Rig, stage: number) {
   const id = e.chill && which[p.done] === 2 ? 1 : which[p.done]
   if (
     e.special ||
-    (v3 && ![21, 22, 32, 41, 51].includes(10 * stage + p.done + 1)) ||
+    (v3 && ![21, 22, 32, 41].includes(10 * stage + p.done + 1)) ||
     stage < 2 ||
     boss ||
     id < 0 ||

@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom'
 import { useBackLayer } from './claw-back.ts'
 import { forgeReady } from './claw-forge.ts'
 import React, { useLayoutEffect, useRef, useState } from 'react'
@@ -29,58 +30,51 @@ export function anchorTip(host: HTMLElement, target: HTMLElement, tip: HTMLEleme
       continue
     const a = target.getBoundingClientRect(),
       b = panel.getBoundingClientRect()
-    if (a.top < b.top || a.bottom > b.bottom)
-      panel.scrollTop += (a.top + a.bottom - b.top - b.bottom) / 2
+    if (a.top < b.top || a.bottom > b.bottom) panel.scrollTop += (a.top + a.bottom - b.top - b.bottom) / 2
     if (a.left < b.left || a.right > b.right)
       panel.scrollLeft += (a.left + a.right - b.left - b.right) / 2
   }
-  // The yellow edge belongs to the target itself, so native inertial scrolling
-  // moves it even while the main thread is busy. Only move the dimmer and text.
+  // A menu note and its cutout share the target's scrolling coordinate
+  // system. The browser moves the whole group even before a scroll event.
+  // Only change sides when the note would reach the edge of the viewport.
+  const space = tip.parentElement!
+  const viewport = space.closest<HTMLElement>('.roomScroll,.forgeRoom,.eventPage') ?? host
   tip.style.left = tip.style.top = '0px'
   let last = ''
+  let below: boolean | undefined
   const place = () => {
     const a = target.getBoundingClientRect(),
-      b = host.getBoundingClientRect(),
+      b = viewport.getBoundingClientRect(),
+      origin = space === viewport ? b : space.getBoundingClientRect(),
       t = tip.getBoundingClientRect()
     if (!b.width || !a.width) return
-    const x = a.left - b.left + a.width / 2
     const margin = b.width * 0.04
-    const left = Math.max(margin, Math.min(b.width - margin - t.width, x - t.width / 2))
-    const above = a.top - b.top - margin - t.height
-    const below =
-      above < margin ||
-      (a.bottom - b.top + margin + t.height < b.height - margin && a.top - b.top < b.height * 0.46)
-    const top = Math.max(
-      margin,
-      Math.min(b.height - margin - t.height, below ? a.bottom - b.top + margin : above),
-    )
-    const key = [
-      left,
-      top,
-      x,
-      a.width,
-      a.height,
-      a.left - b.left,
-      a.top - b.top,
-      below,
-      host.scrollLeft,
-      host.scrollTop,
-    ].join(',')
+    const x = a.left + a.width / 2
+    const left = Math.max(b.left + margin, Math.min(b.right - margin - t.width, x - t.width / 2))
+    const above = a.top - margin - t.height
+    const under = a.bottom + margin
+    const fitsAbove = above >= b.top + margin
+    const fitsBelow = under + t.height <= b.bottom - margin
+    if (below === undefined || (below && !fitsBelow) || (!below && !fitsAbove))
+      below = !fitsAbove || (fitsBelow && a.top - b.top < b.height * 0.46)
+    const top = Math.max(b.top + margin, Math.min(b.bottom - margin - t.height, below ? under : above))
+    const dx = left - origin.left - space.clientLeft + space.scrollLeft
+    const dy = top - origin.top - space.clientTop + space.scrollTop
+    const key = [dx, dy, x - left, a.width, a.height, a.left - left, a.top - top, below].join(',')
     if (last === key) return
     last = key
     tip.dataset.below = String(below)
     tip.style.setProperty('--pin', x - left + 'px')
-    tip.style.transform =
-      'translate3d(' + (left + host.scrollLeft) + 'px,' + (top + host.scrollTop) + 'px,0)'
+    tip.style.transform = 'translate3d(' + dx + 'px,' + dy + 'px,0)'
     if (halo)
       Object.assign(halo.style, {
         width: a.width + 'px',
         height: a.height + 'px',
-        transform: 'translate3d(' + (a.left - b.left - left) + 'px,' + (a.top - b.top - top) + 'px,0)',
+        transform: 'translate3d(' + (a.left - left) + 'px,' + (a.top - top) + 'px,0)',
       })
   }
   const observer = new ResizeObserver(place)
-  for (const node of [host, target, tip]) observer.observe(node)
+  for (const node of [host, viewport, target, tip]) observer.observe(node)
   const stop = performance.now() + 700
   let frame = 0
   function settle() {
@@ -325,10 +319,12 @@ export function UnlockTip({
   }
   const canStay = !!visit && !!tip && (last || disabled)
   useBackLayer(canStay, () => close())
+  const marker = useRef<HTMLSpanElement>(null)
+  const [dock, setDock] = useState<HTMLElement | null>(null)
   const box = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => {
     const overlay = box.current
-    const host = overlay?.parentElement
+    const host = marker.current?.parentElement
     if (!tip || !host || !overlay) return
     const [id, selector] = tip
     if (visit && last) return
@@ -338,7 +334,18 @@ export function UnlockTip({
       else setTip(undefined)
       return
     }
-    lock(target.matches(':disabled'))
+    const blocked = target.matches(':disabled')
+    lock(blocked)
+    // A sticky toolbar needs its own anchor. Completion and blocked states
+    // stay above the full-screen backdrop so their actions are always usable.
+    const parent =
+      visit && blocked
+        ? null
+        : target.closest<HTMLElement>('.railStops,.roomScroll,.forgeRoom,.eventPage')
+    if (parent !== dock) {
+      setDock(parent)
+      return
+    }
     target.setAttribute('aria-describedby', 'unlockTip')
     const detach = anchorTip(host, target, overlay)
     function done(e: Event) {
@@ -375,43 +382,49 @@ export function UnlockTip({
       host.removeEventListener('pointerdown', done, true)
       host.removeEventListener('click', done, true)
     }
-  }, [step, initial, disabled, dismissed])
+  }, [step, initial, disabled, dismissed, dock])
   if (!tip) return null
+  const parent = visit && last ? null : dock
+  const note = (
+    <div
+      ref={box}
+      className="unlockNote"
+      data-docked={parent ? true : undefined}
+      key={step}
+      data-note={tip[0]}
+      data-finished={!!visit && last}
+    >
+      {(!visit || !last) && <i />}
+      <div id="unlockTip" role="tooltip">
+        <b>{tip[2]}</b>
+        <span>{tip[3]}</span>
+      </div>
+      <button
+        onClick={visit ? () => close(true) : undefined}
+        aria-label={visit ? undefined : '안내 닫기'}
+      >
+        <span>
+          {visit
+            ? last || disabled
+              ? p.offers.length
+                ? '카드 선택'
+                : stageLabel(p) + ' 시작'
+              : '건너뛰기'
+            : '확인'}
+        </span>
+      </button>
+      {canStay && (
+        <button className="stayHere" onClick={() => close()}>
+          <span>구경하기</span>
+        </button>
+      )}
+    </div>
+  )
   return (
     <>
+      <span ref={marker} hidden />
       {canStay && <div className="visitBackdrop" aria-hidden="true" onClick={() => close()} />}
-      <div
-        ref={box}
-        className="unlockNote"
-        key={step}
-        data-note={tip[0]}
-        data-finished={!!visit && last}
-      >
-        {(!visit || !last) && <i />}
-        <div id="unlockTip" role="tooltip">
-          <b>{tip[2]}</b>
-          <span>{tip[3]}</span>
-        </div>
-        <button
-          onClick={visit ? () => close(true) : undefined}
-          aria-label={visit ? undefined : '안내 닫기'}
-        >
-          <span>
-            {visit
-              ? last || disabled
-                ? p.offers.length
-                  ? '카드 선택'
-                  : stageLabel(p) + ' 시작'
-                : '건너뛰기'
-              : '확인'}
-          </span>
-        </button>
-        {canStay && (
-          <button className="stayHere" onClick={() => close()}>
-            <span>구경하기</span>
-          </button>
-        )}
-      </div>
+      {parent ? createPortal(note, parent) : note}
     </>
   )
 }

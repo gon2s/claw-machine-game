@@ -46,9 +46,6 @@ export const skyRoutes = [
 // First teach reading a stationary target, then tracking, then delayed
 // release, memory and two-axis timing. One cabinet rule per round. Bumpers are independent obstacles.
 const floorEvents = {
-  51: 'wheel',
-  54: 'wheel',
-  112: 'wheel',
   152: 'quarter',
   174: 'belt',
   182: 'belt',
@@ -60,7 +57,6 @@ const floorEvents = {
   322: 'rail',
   382: 'rail',
   402: 'orbit',
-  413: 'wheel',
   422: 'tilt',
   432: 'delivery',
   442: 'rail',
@@ -71,10 +67,10 @@ const floorEvents = {
   612: 'quarter',
   672: 'pair',
   692: 'orbit',
-  712: 'double',
+  712: 'rotate',
   733: 'rail',
   792: 'pair',
-  832: 'double',
+  832: 'rotate',
 } as const
 type Floor = (typeof floorEvents)[keyof typeof floorEvents]
 export function floorAt(stage: number, done: number) {
@@ -92,7 +88,6 @@ export const encounterMoves: Record<string, number> = {
   belt: 292,
   boxbelt: 492,
   widebelt: 471,
-  double: 712,
   sweep: 824,
   dragon: 844,
   duel: 844,

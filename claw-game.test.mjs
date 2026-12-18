@@ -3914,7 +3914,7 @@ test('V3 play menu links to all new encounters in order, back to the same page',
       count++
     }
   }
-  assert.equal(count, 112)
+  assert.equal(count, 109)
   assert.equal(last, 844)
 })
 
@@ -4139,4 +4139,59 @@ test('V3 lists use native wheel once, fixed controls forward it and a short mous
   card.dispatchEvent(new g.w.MouseEvent('click', { bubbles: true, cancelable: true, detail: 1 }))
   await g.flush()
   assert.equal(g.find('.practiceCards'), body)
+})
+
+test('V3 lesson callouts share the scrolling panel and release it on completion', async (t) => {
+  for (const road of [12, 16, 20, 44, 68, 88, 108]) {
+    const p = {
+      ...fresh(),
+      road,
+      lessonAt: road,
+      contract: road / 4,
+      coached: true,
+      started: true,
+      parts: 300,
+      coins: 1400,
+      lastToy: 0,
+      fleet: road >= 88 ? 1 : 0,
+      petTickets: 1,
+    }
+    p.crew[0] = p.pets[0] = 1
+    const g = await load(
+      t,
+      false,
+      { 'claw-rabbit:v3:main:journey': JSON.stringify(p) },
+      true,
+      '',
+      false,
+      'v3/',
+    )
+    if (g.find('[data-start]')) await g.click('[data-start]')
+    await g.click('[data-grab]')
+    let count = 0
+    while (count < 5 && g.find('[aria-describedby=unlockTip]')) {
+      const button = g.find('[aria-describedby=unlockTip]')
+      const note = g.find('.unlockNote')
+      if (button.disabled) break
+      const dock = button.closest('.railStops,.roomScroll,.forgeRoom,.eventPage')
+      if (dock) assert.equal(note.parentElement === dock, true, road + '-' + count)
+      await g.click('[aria-describedby=unlockTip]')
+      count++
+    }
+    assert.ok(count > 0, String(road))
+    assert.ok(g.find('.visitBackdrop'), road + ' ' + g.find('main').dataset.screen)
+    assert.ok(!g.find('.unlockNote[data-docked]'))
+    await g.click('.visitBackdrop')
+    assert.ok(!g.find('.unlockNote,[aria-describedby=unlockTip]'))
+    if (road === 12) {
+      await g.click('.helpPart')
+      const panel = g.find('.benchBody')
+      panel.scrollTop += 42
+      panel.dispatchEvent(new g.w.Event('scroll'))
+      await g.flush()
+      assert.ok(g.find('.benchHeading #partTip'))
+      await g.click('.helpPart')
+      assert.ok(!g.find('#partTip'))
+    }
+  }
 })

@@ -874,16 +874,18 @@ export function cabinet(canvas: HTMLCanvasElement) {
     box(tank, glacier, 85, 730 + 27 * j, 116, j % 3 ? 13 : 25, 4, 7)
   }
   for (const g of [railBed, cliffBed, dune, tank]) batch(g)
-  const track = group(),
-    gate = group()
-  for (let j = 0; j < 40; j++) {
-    const a = (j * Math.PI) / 20,
-      x = 312 + 184 * Math.cos(a),
-      z = -143 + 184 * Math.sin(a)
-    box(track, navy, x, bedSurface(x, z) - 7, z, 20, 28, 32).rotation.y = -a
-    box(track, j % 5 === 0 ? cyan : gold, x, bedSurface(x, z) - 24, z, 14, 7, 24).rotation.y = -a
+  const gate = group()
+  const track = v3 ? undefined : group()
+  if (track) {
+    for (let j = 0; j < 40; j++) {
+      const a = (j * Math.PI) / 20,
+        x = 312 + 184 * Math.cos(a),
+        z = -143 + 184 * Math.sin(a)
+      box(track, navy, x, bedSurface(x, z) - 7, z, 20, 28, 32).rotation.y = -a
+      box(track, j % 5 === 0 ? cyan : gold, x, bedSurface(x, z) - 24, z, 14, 7, 24).rotation.y = -a
+    }
+    batch(track)
   }
-  batch(track)
   // The moon gate sits against the rear glass, behind the three wolves.
   for (let j = 0; j < 24; j++) {
     const a = (j * Math.PI) / 12
@@ -1282,7 +1284,7 @@ export function cabinet(canvas: HTMLCanvasElement) {
       dune.visible = !!r.event?.exhibit?.sand
       if (dune.visible) tintBank(r.event!.exhibit!.item.medium === 'snow')
       padding.visible = !!r.toys.length && !fixture(spec) && !dune.visible
-      track.visible = !!r.event?.wheel
+      if (track) track.visible = !!r.event?.wheel
       gate.visible = r.event?.stage === 6 && r.bossIndex !== undefined
       satellites.rotation.z = reduced ? 0 : t * 0.55
       const rail = s.phase === 'roll' ? s.rail : undefined

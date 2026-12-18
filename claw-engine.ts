@@ -270,7 +270,6 @@ export function prize(r: Rig, ticks: number, i: number): Slot {
     return p
   }
   if (r.event?.ring?.includes(i)) return orbit(p, ticks * 0.009 * r.speed * blend)
-  if (v3 && r.event?.wheel) return p
   const phase = ticks * 0.038 * r.speed
   const belt =
     (r.belt ? 16 * sin(phase * 1.25) : 0) +

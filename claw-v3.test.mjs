@@ -169,10 +169,10 @@ test('Four rounds per stop, accessible targets, clean save reloads, event spacin
     } else maxBlank = Math.max(maxBlank, ++blank)
   }
   assert.ok(
-    totals.every((n) => n >= 3 && n <= 5),
+    totals.every((n, area) => (area === 0 ? n === 2 : n >= 3 && n <= 5)),
     totals.join(','),
   )
-  assert.equal(count, 97)
+  assert.equal(count, 93)
   assert.ok(maxBlank <= 2)
 })
 test('Shake timing, landed crown and direct attacks use separate beats throughout V3', () => {
@@ -266,7 +266,8 @@ test('All regular exhibit and moving cabinet rules return and can launch from th
         mode + ' ' + stage,
       )
     }
-  assert.equal(byMode.size, 21)
+  assert.equal(byMode.size, 19)
+  assert.deepEqual(byMode.get('rotate'), [31, 51, 71, 83])
   assert.deepEqual(byMode.get('clones'), [21, 32, 49, 63, 81])
   for (const [mode, stages] of byMode) assert.ok(new Set(stages).size >= 2, mode)
   assert.deepEqual(byMode.get('bridge'), [13, 36, 64])
@@ -1088,16 +1089,41 @@ test('V3 manuscript matches every live crown, and story unlocks depend on clears
   }
 })
 
-test('Turntables accept only the marked slot and resume at the physical landing even off the disk', async () => {
-  const { wrongPrize } = await import('./claw-physics.ts')
+test('V3 retires every turntable and keeps cabinet rotation independent of the prizes', async () => {
+  const { cabinetPose } = await import('./claw-motion.ts')
+  const { cabinetLabel } = await import('./claw-journey.ts')
+  const { encounterName, trials } = await import('./claw-v2.ts')
+  assert.ok(!trials.includes('wheel'))
+  for (const id of ['wheel', 'wheelbox', 'cartons', 'double']) assert.equal(practiceById(id), undefined)
+  for (let tab = 0; tab < shelves.length; tab++)
+    for (const item of entriesFor(tab, true))
+      assert.doesNotMatch(item.title + item.hint, /회전판|이중 회전/)
+  for (let stage = 1; stage <= 84; stage++)
+    for (let round = 1; round <= 4; round++) {
+      const p = at(stage, round),
+        s = press(mission(p, true)),
+        r = s.rig
+      assert.ok(!r.event.wheel && !r.event.ring && r.event.motion !== 'double')
+      assert.doesNotMatch(cabinetLabel(p) + encounterName(stage), /회전판|이중 회전/)
+      if ([51, 54, 112, 413].includes(stage * 10 + round)) assert.equal(r.event.motion, undefined)
+      if (round !== 2 || ![15, 31, 40, 51, 61, 69, 71, 83].includes(stage)) continue
+      if (stage === 71) assert.equal(r.barrier, 0)
+      if (stage === 83) assert.ok(r.barrier)
+      const pose = cabinetPose({ ...s, ticks: 240 })
+      assert.ok(Math.abs(pose.yaw) > 0.1)
+      for (const i of r.toys.keys()) {
+        const a = prize(r, 0, i),
+          b = prize(r, 240, i)
+        assert.equal(a.x, b.x)
+        assert.equal(a.z, b.z)
+      }
+    }
+})
+test('Former wheel rounds preserve the physical landing on retry', () => {
   for (const key of [51, 54, 112, 413, 712, 832]) {
     const p = at(Math.floor(key / 10), key % 10)
     let s = press(mission(p, true))
     const r = s.rig
-    const center = r.slots.findIndex((q) => q.x === 312 && q.z === -143)
-    r.toys[center] = r.toys[r.bonus]
-    for (const i of r.toys.keys())
-      assert.equal(wrongPrize(r, i), i !== r.bonus && i !== r.event.gift?.index)
     for (let t = 0; t < 120; t++) s = step(s)
     const pos = prize(r, s.ticks, r.bonus)
     moveClaw(s, pos.x - s.cx, pos.z - s.cz)
@@ -1105,17 +1131,15 @@ test('Turntables accept only the marked slot and resume at the physical landing 
     s = release(s, () => 0)
     for (let t = 0; t < 600 && s.phase !== 'result'; t++) s = step(s)
     assert.equal(s.phase, 'result')
-    if (key === 54) assert.equal(s.outcome, 'drop')
+    assert.notEqual(s.outcome, 'escape', String(key))
     report(p, s)
     const retry = mission(restore(JSON.stringify(p)), true).rig
     assert.equal(retry.bonus, r.bonus)
     for (const [i, q] of s.live.entries()) {
-      const outside = Math.hypot(q.x - 312, q.z + 143) > 180
       assert.deepEqual(prize(retry, 0, i), q)
       for (const t of [1, 12, 32, 90, 280]) {
         const a = prize(retry, t, i),
           b = prize(retry, t - 1, i)
-        if (outside) assert.deepEqual(a, q)
         assert.ok(Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z) < 7)
       }
     }

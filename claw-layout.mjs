@@ -332,7 +332,9 @@ async function check(scenes) {
         flag('sticky ' + k, start - expected, nav, 1)
         panel.scrollTop = distance
       }
-      const last = Array.from(panel.children).filter(visible).at(-1)
+      const last = Array.from(panel.children)
+        .filter((el) => visible(el) && !el.matches('.unlockNote'))
+        .at(-1)
       if (last) flag('unreachable ' + k, Math.max(0, rect(last).b - rect(panel).b), last, 2)
       panel.scrollTop = 0
       scrolled.add(k)
@@ -361,13 +363,20 @@ async function check(scenes) {
       const edge = getComputedStyle(anchor)
       if (edge.outlineStyle !== 'solid' || parseFloat(edge.outlineWidth) < 1)
         throw Error('Missing native guide outline')
-      const panel = anchor.closest('.roomScroll')
-      if (panel && panel.scrollHeight > panel.clientHeight + 1) {
-        const from = panel.scrollTop,
-          y = rect(anchor).y
-        panel.scrollTop += from > 10 ? -10 : 10
-        flag('tutorial scroll', rect(anchor).y - y + panel.scrollTop - from, anchor, 0.6)
-        panel.scrollTop = from
+      const panel = anchor.closest('.roomScroll,.forgeRoom,.eventPage')
+      if (panel && bubble.dataset.docked && panel.scrollHeight > panel.clientHeight + 1) {
+        const from = panel.scrollTop
+        const offset = rect(bubble).y - rect(anchor).y
+        // Sample synchronously, before the event loop can reposition overlays.
+        for (const delta of [10, -10, 65, -65, 0]) {
+          panel.scrollTop = from + delta
+          const target = rect(anchor),
+            halo = rect(bubble.querySelector('i'))
+          flag('tutorial scroll', rect(bubble).y - target.y - offset, anchor, 0.6)
+          flag('spotlight scroll', Math.hypot(halo.x - target.x, halo.y - target.y), anchor, 0.6)
+          if (getComputedStyle(bubble.querySelector('i')).backgroundColor !== 'rgba(0, 0, 0, 0)')
+            throw Error('tutorial target obscured')
+        }
       }
     }
     const vault = $('.railPass .vaultMeter')
@@ -647,7 +656,11 @@ async function check(scenes) {
     for (const h of all(
       '.forgeRoom,.forgeRow,.forgeShelf,.forgeHead,.departures,.manual,.lessonArt,.siteList,.comparison,.socketRail,.buddyDemo,.hub>header,.siteList header,.dial,.setting,.consolePanel,.openUnlock,.next,.gameTabs,.railStops,.mapDock,.benchFoot,.benchHeading,.benchStat,.crewTrain,.testKeys,.lootSwitch,.lootUse,.wallet,.hubFunds,.logKeys,.haulTotals,.coinStack,.loadout,.roundName,.gameTop,.tripProgress,.siteList>button,.benchPanel,.specChoices,.lessonIndex,.settings .scroll,.concourse, .stationName, .joystick,.bubble,.buddyTray,.prizeStars,.liftDelta,.passRack,.weightGauge, .railPass, .rewardTime,.labTray,.trainLine,.gradeTag,.staffName,.buddyName,.logRow,.gearSockets,.eventPage,.labSockets',
     ).filter(visible)) {
-      const els = Array.from(h.children).filter(visible)
+      // A docked note overlays the menu deliberately. Its position, pointer and
+      // clearance from the actual teaching target are checked above.
+      const els = Array.from(h.children).filter(
+        (el) => visible(el) && !el.matches('.unlockNote[data-docked]'),
+      )
       const k = id(h.parentElement) + '/' + id(h)
       if (h.matches('.hub>header,.siteList header'))
         flag('header ' + k, rect(h.querySelector('h3,.zoneHeading,b')).x - m.x, h)
@@ -665,7 +678,7 @@ async function check(scenes) {
         }
     }
     for (const nav of all('nav,.benchFoot,.gearSockets,.logKeys,.lessonIndex')) {
-      let buttons = Array.from(nav.querySelectorAll('button')).filter(visible)
+      let buttons = Array.from(nav.querySelectorAll('button:not(.unlockNote button)')).filter(visible)
       for (let j = 1; j < buttons.length; j++) {
         let a = rect(buttons[j - 1]),
           b = rect(buttons[j])

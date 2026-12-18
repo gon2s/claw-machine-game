@@ -16,11 +16,7 @@ export type Motion = (typeof modes)[keyof typeof modes]
 export function motionFor(stage: number, done: number) {
   if (v3 && done !== 3) {
     const mode = floorAt(stage, done)
-    return mode === 'quarter' ||
-      mode === 'tilt' ||
-      mode === 'rotate' ||
-      mode === 'orbit' ||
-      mode === 'double'
+    return mode === 'quarter' || mode === 'tilt' || mode === 'rotate' || mode === 'orbit'
       ? mode
       : undefined
   }
@@ -54,7 +50,7 @@ export function cabinetPose(s: State) {
         yaw = ((Math.floor(t / 330) + smooth(((t % 330) - 90) / 110)) * Math.PI) / 2
         break
       case 'rotate':
-        yaw = (t * Math.PI) / 900
+        yaw = (t * Math.PI) / (v3 && r.event!.stage >= 71 ? 760 : 900)
         break
       case 'double':
         yaw = (t * Math.PI) / 760

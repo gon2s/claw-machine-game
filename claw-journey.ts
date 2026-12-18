@@ -922,6 +922,8 @@ export function bumperAt(stage: number, done: number) {
   const floor = floorAt(stage, done)
   if (floor) {
     if (stage < 24 || floor === 'pair' || floor === 'rail') return
+    // Keep the first fast cabinet clear while the player learns its speed.
+    if (stage === 71 && floor === 'rotate') return
     let repeat = false
     for (let n = 1; n < stage && !repeat; n++) repeat = [0, 1, 2].some((d) => floorAt(n, d) === floor)
     if (!repeat) return
@@ -990,7 +992,7 @@ export function cabinetKind(p: Journey) {
 }
 export function cabinetLabel(p: Journey) {
   const kind = cabinetKind(p)
-  if (v2 && stageNo(p) === 5) return '태엽 회전판'
+  if (v2 && !v3 && stageNo(p) === 5) return '태엽 회전판'
   if (kind === 'giant') return '점보 인형'
   return (kind === 'wide' ? '와이드 ' : '') + (formatAt(p) === '혼합' ? '인형 + 상자' : formatAt(p))
 }
@@ -1992,7 +1994,7 @@ export function report(p: Journey, s: State, random = Math.random) {
     // Remove the conveyor offset so it does not accumulate between grabs.
     const landed = s.live?.map((q, i) => ({
       ...q,
-      x: r.event?.wheel ? q.x : q.x - (prize(r, s.ticks, i).x - r.slots![i].x),
+      x: q.x - (prize(r, s.ticks, i).x - r.slots![i].x),
     }))
     if (!win && s.outcome === 'drop' && s.pick === r.cover && s.live && r.bossIndex !== undefined) {
       const top = s.live[s.pick],

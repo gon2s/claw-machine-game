@@ -4302,7 +4302,7 @@ p {
   width: 10.5cqw;
   height: 10.5cqw;
 }
-.railStops i {
+.railStops > button > i {
   width: 3cqw;
   height: 3cqw;
   position: absolute;
@@ -8769,6 +8769,7 @@ textarea {
   border-color: #ceb8ff;
 }
 .pilot .forgeRoom {
+  position: relative;
   flex: 1;
   min-height: 0;
   display: flex;
@@ -9612,6 +9613,20 @@ textarea {
     0 0.9cqw #cc873f,
     0 2cqw 3cqw #09102488;
   pointer-events: none;
+}
+.pilot .unlockNote[data-docked] {
+  margin: 0;
+  overflow-anchor: none;
+  touch-action: pan-y;
+  text-shadow: none;
+}
+.pilot .hub:has(.unlockNote[data-docked]) > header,
+.pilot .workshop:has(.unlockNote[data-docked]) .benchFoot {
+  filter: brightness(0.57);
+}
+.pilot .railStops .unlockNote button {
+  flex: none;
+  height: auto;
 }
 .pilot [aria-describedby='unlockTip'] {
   outline: 0.8cqw solid #ffdc61;
